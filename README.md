@@ -31,16 +31,14 @@ O objetivo deste projeto foi projetar um modelo de dados escalável (Star Schema
 > 💡 **Nota do Autor:** Abaixo estão as capturas de tela das principais visões do relatório desenvolvido no Power BI Desktop.
 
 ### 1. Visão Executiva (C-Level)
-*(Insira aqui o print da tela principal do seu Dashboard: Ex: `docs/screenshots/visao_executiva.png`)*
 <p align="center">
-  <img src="https://placehold.co/800x450/eeeeee/999999?text=Print+do+Dashboard+Aqui" width="800" alt="Visão Executiva"/>
+  <img src="docs/screenshots/visao_executiva.jpg" width="800" alt="Visão Executiva"/>
 </p>
 **Destaques:** Acompanhamento de Faturamento vs Meta, Crescimento MoM (Month-over-Month) e Margem de Lucro Geral.
 
 ### 2. Visão de Performance de Vendedores
-*(Insira aqui o print da tela de análise por Vendedor/Região)*
 <p align="center">
-  <img src="https://placehold.co/800x450/eeeeee/999999?text=Print+da+Performance+Aqui" width="800" alt="Performance de Vendas"/>
+  <img src="docs/screenshots/performance_vendedores.jpg" width="800" alt="Performance de Vendas"/>
 </p>
 **Destaques:** Ranking de executivos de conta, ticket médio B2B e tempo médio de fechamento de negócios.
 

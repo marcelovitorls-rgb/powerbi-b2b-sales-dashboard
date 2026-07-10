@@ -1,0 +1,11 @@
+# Ignorar arquivos temporários e caches
+Thumbs.db
+.DS_Store
+
+# Ignorar o arquivo executável grande se o usuário preferir 
+# (Normalmente versionamos o .pbix se for pequeno ou usamos .pbip)
+# reports/*.pbix 
+# reports/*.pbit
+
+# Não versionar credenciais de banco ou scripts sensíveis
+*.env

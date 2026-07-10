@@ -1,0 +1,87 @@
+/*
+=============================================================================
+ARQUIVO DE REFERÊNCIA DAX
+PROJETO: Executive B2B Sales Dashboard
+DESCRIÇÃO: Este arquivo contém o backup das principais métricas (Measures)
+           criadas no Power BI. Serve como prova técnica de proficiência em DAX.
+=============================================================================
+*/
+
+// ==========================================
+// 1. MÉTRICAS BÁSICAS (BASE MEASURES)
+// ==========================================
+
+Total Receita = SUM(Fato_Vendas[valor_liquido])
+
+Total Custos = SUM(Fato_Vendas[custo])
+
+Total Margem = [Total Receita] - [Total Custos]
+
+Margem % = DIVIDE([Total Margem], [Total Receita], 0)
+
+Ticket Medio = DIVIDE([Total Receita], DISTINCTCOUNT(Fato_Vendas[sk_venda]), 0)
+
+Total Clientes Ativos = DISTINCTCOUNT(Fato_Vendas[sk_cliente])
+
+
+// ==========================================
+// 2. INTELIGÊNCIA DE TEMPO (TIME INTELLIGENCE)
+// ==========================================
+
+// Faturamento acumulado no ano atual (Year-to-Date)
+Receita YTD = 
+CALCULATE(
+    [Total Receita],
+    DATESYTD(Dim_Tempo[Data])
+)
+
+// Faturamento do mesmo período no ano anterior
+Receita Ano Anterior (PY) = 
+CALCULATE(
+    [Total Receita],
+    SAMEPERIODLASTYEAR(Dim_Tempo[Data])
+)
+
+// Crescimento Ano Contra Ano (Year-over-Year %)
+YoY % = 
+VAR Variacao = [Total Receita] - [Receita Ano Anterior (PY)]
+RETURN
+    DIVIDE(Variacao, [Receita Ano Anterior (PY)], 0)
+
+// Faturamento acumulado no mês (Month-to-Date)
+Receita MTD = 
+CALCULATE(
+    [Total Receita],
+    DATESMTD(Dim_Tempo[Data])
+)
+
+
+// ==========================================
+// 3. ANÁLISES AVANÇADAS E RANKING
+// ==========================================
+
+// Regra de Pareto (80/20) - Clientes Top Tier
+Receita Top Clientes = 
+CALCULATE(
+    [Total Receita],
+    FILTER(
+        Dim_Cliente,
+        Dim_Cliente[porte_cliente] = "Enterprise"
+    )
+)
+
+// Rankeamento Dinâmico de Vendedores por Receita
+Rank Vendedores = 
+RANKX(
+    ALLSELECTED(Dim_Vendedor),
+    [Total Receita],
+    ,
+    DESC,
+    Dense
+)
+
+// Destacar Visualmente se a Margem está Abaixo do Esperado (Conditional Formatting)
+Cor Margem KPI = 
+IF([Margem %] < 0.20, "Red", 
+    IF([Margem %] >= 0.20 && [Margem %] < 0.40, "Yellow", "Green")
+)

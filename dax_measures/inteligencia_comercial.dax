@@ -1,87 +1,107 @@
 /*
 =============================================================================
-ARQUIVO DE REFERÊNCIA DAX
-PROJETO: Executive B2B Sales Dashboard
-DESCRIÇÃO: Este arquivo contém o backup das principais métricas (Measures)
-           criadas no Power BI. Serve como prova técnica de proficiência em DAX.
+MEDIDAS DAX · Dashboard Comercial B2B (CRM MavenTech)
+Modelo: as views de sql/modelo_estrela.sql importadas como
+  Fato_Oportunidades, Dim_Vendedor, Dim_Produto, Dim_Conta, Dim_Calendario
+Relacionamentos (1:N, filtro único):
+  Dim_Vendedor[vendedor]  -> Fato_Oportunidades[vendedor]
+  Dim_Produto[produto]    -> Fato_Oportunidades[produto]
+  Dim_Conta[conta]        -> Fato_Oportunidades[conta]
+  Dim_Calendario[data]    -> Fato_Oportunidades[data_fechamento]   (ativo)
+  Dim_Calendario[data]    -> Fato_Oportunidades[data_engajamento]  (inativo)
+Os valores de referência de cada medida estão em resultados/indicadores.json.
 =============================================================================
 */
 
 // ==========================================
-// 1. MÉTRICAS BÁSICAS (BASE MEASURES)
+// 1. RECEITA E VOLUME
 // ==========================================
 
-Total Receita = SUM(Fato_Vendas[valor_liquido])
+Receita = SUM ( Fato_Oportunidades[receita] )
 
-Total Custos = SUM(Fato_Vendas[custo])
+Negócios Ganhos = SUM ( Fato_Oportunidades[ganha] )
 
-Total Margem = [Total Receita] - [Total Custos]
+Negócios Fechados = SUM ( Fato_Oportunidades[fechada] )
 
-Margem % = DIVIDE([Total Margem], [Total Receita], 0)
+Taxa de Conversão = DIVIDE ( [Negócios Ganhos], [Negócios Fechados] )
 
-Ticket Medio = DIVIDE([Total Receita], DISTINCTCOUNT(Fato_Vendas[sk_venda]), 0)
+Ticket Médio = DIVIDE ( [Receita], [Negócios Ganhos] )
 
-Total Clientes Ativos = DISTINCTCOUNT(Fato_Vendas[sk_cliente])
-
-
-// ==========================================
-// 2. INTELIGÊNCIA DE TEMPO (TIME INTELLIGENCE)
-// ==========================================
-
-// Faturamento acumulado no ano atual (Year-to-Date)
-Receita YTD = 
-CALCULATE(
-    [Total Receita],
-    DATESYTD(Dim_Tempo[Data])
+% Ganhos em Alto Valor =
+DIVIDE (
+    CALCULATE ( [Negócios Ganhos], Dim_Produto[faixa_preco] = "Alto valor" ),
+    [Negócios Ganhos]
 )
 
-// Faturamento do mesmo período no ano anterior
-Receita Ano Anterior (PY) = 
-CALCULATE(
-    [Total Receita],
-    SAMEPERIODLASTYEAR(Dim_Tempo[Data])
+// ==========================================
+// 2. TEMPO (TRIMESTRE CONTRA TRIMESTRE)
+// ==========================================
+
+Receita Trimestre Anterior =
+CALCULATE ( [Receita], DATEADD ( Dim_Calendario[data], -1, QUARTER ) )
+
+Variação QoQ % =
+DIVIDE ( [Receita] - [Receita Trimestre Anterior], [Receita Trimestre Anterior] )
+
+Receita Acumulada no Ano =
+CALCULATE ( [Receita], DATESYTD ( Dim_Calendario[data] ) )
+
+% Receita no Mês =
+DIVIDE (
+    [Receita],
+    CALCULATE ( [Receita], ALLEXCEPT ( Dim_Calendario, Dim_Calendario[ano], Dim_Calendario[trimestre] ) )
 )
 
-// Crescimento Ano Contra Ano (Year-over-Year %)
-YoY % = 
-VAR Variacao = [Total Receita] - [Receita Ano Anterior (PY)]
+// ==========================================
+// 3. CICLO E SAÚDE DO PIPELINE
+// ==========================================
+
+Ciclo Médio (dias) =
+CALCULATE ( AVERAGE ( Fato_Oportunidades[ciclo_dias] ), Fato_Oportunidades[fechada] = 1 )
+
+Maior Ciclo Ganho (dias) =
+CALCULATE (
+    MAX ( Fato_Oportunidades[ciclo_dias] ),
+    Fato_Oportunidades[ganha] = 1,
+    REMOVEFILTERS ()
+)
+
+Pipeline em Negociação =
+CALCULATE ( SUM ( Fato_Oportunidades[valor_potencial] ), Fato_Oportunidades[etapa] = "Negociação" )
+
+Pipeline Vencido =
+VAR Limite = [Maior Ciclo Ganho (dias)]
 RETURN
-    DIVIDE(Variacao, [Receita Ano Anterior (PY)], 0)
-
-// Faturamento acumulado no mês (Month-to-Date)
-Receita MTD = 
-CALCULATE(
-    [Total Receita],
-    DATESMTD(Dim_Tempo[Data])
-)
-
-
-// ==========================================
-// 3. ANÁLISES AVANÇADAS E RANKING
-// ==========================================
-
-// Regra de Pareto (80/20) - Clientes Top Tier
-Receita Top Clientes = 
-CALCULATE(
-    [Total Receita],
-    FILTER(
-        Dim_Cliente,
-        Dim_Cliente[porte_cliente] = "Enterprise"
+    CALCULATE (
+        SUM ( Fato_Oportunidades[valor_potencial] ),
+        Fato_Oportunidades[etapa] = "Negociação",
+        Fato_Oportunidades[idade_aberta_dias] > Limite
     )
+
+% Pipeline Vencido = DIVIDE ( [Pipeline Vencido], [Pipeline em Negociação] )
+
+Oportunidades sem Conta =
+CALCULATE (
+    COUNTROWS ( Fato_Oportunidades ),
+    Fato_Oportunidades[conta] = "Não informada",
+    Fato_Oportunidades[fechada] = 0
 )
 
-// Rankeamento Dinâmico de Vendedores por Receita
-Rank Vendedores = 
-RANKX(
-    ALLSELECTED(Dim_Vendedor),
-    [Total Receita],
-    ,
-    DESC,
-    Dense
+// ==========================================
+// 4. RANKING E FORMATAÇÃO
+// ==========================================
+
+Rank Vendedor =
+IF (
+    HASONEVALUE ( Dim_Vendedor[vendedor] ),
+    RANKX ( ALLSELECTED ( Dim_Vendedor[vendedor] ), [Receita], , DESC, Dense )
 )
 
-// Destacar Visualmente se a Margem está Abaixo do Esperado (Conditional Formatting)
-Cor Margem KPI = 
-IF([Margem %] < 0.20, "Red", 
-    IF([Margem %] >= 0.20 && [Margem %] < 0.40, "Yellow", "Green")
+// Cor para formatação condicional do mix: abaixo de 30% de ganhos em alto valor
+Cor Mix Vendedor =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [% Ganhos em Alto Valor] ), BLANK (),
+    [% Ganhos em Alto Valor] < 0.30, "#F47230",
+    "#257DE0"
 )

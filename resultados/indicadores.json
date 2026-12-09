@@ -1,0 +1,95 @@
+{
+  "moeda": "USD",
+  "receita_total": 10005534.0,
+  "negocios_ganhos": 4238,
+  "negocios_fechados": 6711,
+  "taxa_conversao_pct": 63.2,
+  "ticket_medio": 2360.91,
+  "periodo_fechamentos": [
+    "2017-03-01",
+    "2017-12-31"
+  ],
+  "queda_t2_t4": {
+    "receita_t2": 3086111.0,
+    "receita_t4": 2802496.0,
+    "variacao": -283615.0,
+    "variacao_pct": -9.2,
+    "gtx_pro_variacao": -120031.0,
+    "gtk500_variacao": -103360.0,
+    "gtx_pro_gtk500_pct_da_queda": 78.8,
+    "gtk500_ganhos_t2": 7,
+    "gtk500_ganhos_t4": 3,
+    "gtk500_conv_t4_pct": 42.9,
+    "gtk500_fechados_t4": 7,
+    "gtk500_conv_t2_t3_pct": 64.7,
+    "conversao_t1_pct": 82.1,
+    "conversao_t2_t4_pct": [
+      61.7,
+      61.4,
+      60.3
+    ]
+  },
+  "vendedores": {
+    "ativos": 30,
+    "conversao_min_pct": 55.0,
+    "conversao_max_pct": 70.4,
+    "correlacao_receita_conversao": -0.09,
+    "correlacao_receita_mix": 0.44,
+    "topo": {
+      "nome": "Darcel Schlecht",
+      "receita": 1153214.0,
+      "conv_pct": 63.1,
+      "mix_pct": 65.6,
+      "ticket": 3304.0
+    },
+    "base": {
+      "nome": "Violet Mclelland",
+      "receita": 123431.0,
+      "conv_pct": 63.2,
+      "mix_pct": 21.3,
+      "ticket": 1012.0
+    },
+    "alto_valor_pct_ganhos": 44.3,
+    "alto_valor_pct_receita": 87.5,
+    "ticket_alto_valor": 4666.0,
+    "ticket_entrada": 529.0,
+    "diferenca_ticket": 4137.0,
+    "abaixo_30pct_mix": [
+      "Jonathan Berthelot",
+      "Anna Snelling",
+      "Lajuana Vencill",
+      "Versie Hillebrand",
+      "Niesha Huffines",
+      "Violet Mclelland"
+    ],
+    "abaixo_30pct_mix_ganhos": 909,
+    "cadastrados_sem_oportunidade": [
+      "Carl Lin",
+      "Carol Thompson",
+      "Elizabeth Anderson",
+      "Mei-Mei Johns",
+      "Natalya Ivanova"
+    ]
+  },
+  "pipeline": {
+    "em_negociacao": 1589,
+    "valor_tabela": 3892229.0,
+    "maior_ciclo_ganho_dias": 138,
+    "ciclo_ganho_p90_dias": 106,
+    "vencidos": 1291,
+    "vencidos_valor": 3198664.0,
+    "vencidos_pct_valor": 82.2,
+    "valor_dentro_do_ciclo": 693565.0,
+    "idade_mediana_dias": 165,
+    "abertos_sem_conta": 1425,
+    "abertos_total": 2089,
+    "ciclo_medio_ganho": 51.8,
+    "ciclo_medio_perdido": 41.5
+  },
+  "fim_de_trimestre": {
+    "pct_mes1": 24.2,
+    "pct_mes2": 34.0,
+    "pct_mes3": 41.8,
+    "receita_mes3_sobre_mes1": 1.72
+  }
+}

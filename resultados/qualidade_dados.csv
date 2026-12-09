@@ -1,0 +1,13 @@
+problema,ocorrencias,tratamento
+Produto escrito diferente da dimensão ('GTXPro' x 'GTX Pro'),1480,Nome padronizado; sem isso 17% das oportunidades ficariam sem produto no modelo
+Oportunidades em aberto sem conta (cliente) registrada,1425,Conta 'Não informada'; vira indicador de higiene do CRM
+Oportunidades fechadas sem conta,0,Nenhuma; checado a cada execução
+Oportunidades em prospecção sem data de engajamento,500,Esperado nessa etapa; ficam fora das métricas de ciclo
+Oportunidades em aberto sem data e valor de fechamento,2089,Esperado; valor potencial estimado pelo preço de tabela
+Negócios perdidos com valor zero,2473,Esperado; receita e ticket usam só negócios ganhos
+Colunas de data gravadas como texto,2,Convertidas para data
+Fechamento anterior ao engajamento,0,Nenhum; checado a cada execução
+"Erros de digitação em setor e país ('technolgy', 'Philipines')",13,Corrigidos para não quebrar filtros e agrupamentos
+Vendedores cadastrados sem nenhuma oportunidade,5,Mantidos na dimensão; viram indicador de capacidade ociosa
+IDs de oportunidade duplicados,0,Nenhum; chave validada
+Linhas duplicadas (todas as tabelas),0,Nenhuma; checado a cada execução

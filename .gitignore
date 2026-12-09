@@ -1,11 +1,13 @@
-# Ignorar arquivos temporários e caches
+# Dados brutos e banco gerado (recriados por src/etl_pipeline.py --baixar)
+data/
+
+# Python e sistema
+__pycache__/
+*.pyc
+.venv/
+venv/
 Thumbs.db
 .DS_Store
 
-# Ignorar o arquivo executável grande se o usuário preferir 
-# (Normalmente versionamos o .pbix se for pequeno ou usamos .pbip)
-# reports/*.pbix 
-# reports/*.pbit
-
-# Não versionar credenciais de banco ou scripts sensíveis
+# Credenciais
 *.env

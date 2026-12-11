@@ -11,7 +11,7 @@
 
 <i>Por que a receita caiu no 2º semestre, e o que o funil esconde.</i>
 
-**Painel interativo:** [docs/index.html](docs/index.html) · **Medidas DAX:** [inteligencia_comercial.dax](dax_measures/inteligencia_comercial.dax) · **SQL:** [modelo_estrela.sql](sql/modelo_estrela.sql) · [analises_comerciais.sql](sql/analises_comerciais.sql)
+**[▶ Abrir o painel interativo](https://marcelovitorls-rgb.github.io/powerbi-b2b-sales-dashboard/)** · **Medidas DAX:** [inteligencia_comercial.dax](dax_measures/inteligencia_comercial.dax) · **SQL:** [modelo_estrela.sql](sql/modelo_estrela.sql) · [analises_comerciais.sql](sql/analises_comerciais.sql)
 
 </div>
 
@@ -110,7 +110,7 @@ De abril a dezembro, o 3º mês do trimestre trouxe **41,8% da receita**, contra
 
 ## 5. Visualização interativa
 
-O painel [`docs/index.html`](docs/index.html) é gerado do mesmo banco que alimenta o modelo do Power BI, com detalhes ao passar o mouse (conversão, mix e ticket de cada vendedor). Para abrir, baixe o arquivo e abra no navegador. As medidas DAX do relatório estão em [`dax_measures/inteligencia_comercial.dax`](dax_measures/inteligencia_comercial.dax), e os valores de referência de cada uma, em [`resultados/indicadores.json`](resultados/indicadores.json).
+O painel [`docs/index.html`](docs/index.html) é gerado do mesmo banco que alimenta o modelo do Power BI, com detalhes ao passar o mouse (conversão, mix e ticket de cada vendedor). **Acesse online: [marcelovitorls-rgb.github.io/powerbi-b2b-sales-dashboard](https://marcelovitorls-rgb.github.io/powerbi-b2b-sales-dashboard/)** (código-fonte em [`docs/index.html`](docs/index.html)). As medidas DAX do relatório estão em [`dax_measures/inteligencia_comercial.dax`](dax_measures/inteligencia_comercial.dax), e os valores de referência de cada uma, em [`resultados/indicadores.json`](resultados/indicadores.json).
 
 ![Indicadores gerais](docs/img/kpis.png)
 
